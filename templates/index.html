@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+</head>
+<body>
+    <h2>Task Manager</h2>
+
+    <form method="POST">
+        <input type="text" name="task" placeholder="Enter task">
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+        <li>
+            {{ task.task }} - {{ task.status }}
+            <a href="/complete/{{ loop.index0 }}">Done</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
