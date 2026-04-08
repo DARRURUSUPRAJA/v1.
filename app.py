@@ -1,4 +1,3 @@
-@app.route('/update/<int:id>', methods=['PUT'])
-def update_task(id):
-    tasks[id]["status"] = "Completed"
+@app.route('/view', methods=['GET'])
+def view_task():
     return jsonify(tasks)
